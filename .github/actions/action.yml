@@ -1,0 +1,25 @@
+name: 'custom action'
+description: 'HA HA this is our first GA composite'
+inputs:
+  arch:
+    description: 'architecture eg. arm64 or x86_64'
+    required: true
+  file_name:
+    description: 'the file_name'
+    required: false
+    default: 'main.py'
+runs:
+  using: "composite"
+  steps:
+    - name: Set Greeting
+      shell: bash
+      run: |
+          source venv/bin/activate
+          pyinstaller --onefile \
+                      --distpath dist \
+                      --target-architecture ${{ inputs.arch }} \
+                      --name python_web_hello_world_Linux_${{ inputs.arch }} \
+                      --hidden-import fastapi \
+                      --hidden-import uvicorn \
+                      ${{ inputs.file_name }}
+        
